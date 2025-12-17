@@ -11,8 +11,22 @@ const projects = (lang = 'ar') => [
       ? 'بروفايل شخصي مصمم بعناية، يدعم اللغتين العربية والإنجليزية بشكل منفصل، مع تركيز على تجربة المستخدم.'
       : 'A carefully crafted portfolio supporting Arabic and English separately, with a focus on user experience.',
     tech: ['HTML5', 'CSS3', 'JavaScript', 'Figma'],
-    live: 'https://your-portfolio.netlify.app',
-    github: 'https://github.com/your-portfolio'
+    live: 'https://ahmedkhaledfathi2.github.io/My-Portfolio/',
+    github: 'https://github.com/ahmedkhaledfathi2/My-Portfolio'
+  },
+  {
+    id: 'skitu',
+    title: lang === 'ar' ? 'كافيه سكيتو' : 'Skitu Cafe',
+    shortDesc: lang === 'ar' ? 'نظام حجز طاولات ذكي.' : 'Smart table reservation system.',
+    icon: lang === 'ar' ? 'س' : 'S',
+    status: 'progress',
+    image: 'https://via.placeholder.com/600x300/0ea5e9/ffffff?text=Skeeto+Cafe',
+    description: lang === 'ar'
+      ? 'مشروع كامل يحاكي كافيه حقيقي، مع واجهة عميل وواجهة إدارة، يدعم الحجز الفوري.'
+      : 'A full project simulating a real café, with client and admin interfaces, supporting instant booking.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'LocalStorage'],
+    live: 'https://ahmedkhaledfathi2.github.io/Skitu-Cafe/',
+    github: 'https://github.com/ahmedkhaledfathi2/Skitu-Cafe'
   },
   {
     id: 'landing',
@@ -25,23 +39,10 @@ const projects = (lang = 'ar') => [
       ? 'تصميم عصري مع أنميشن سلس، متوافق مع جميع الشاشات، ومُحسّن للتحويلات.'
       : 'Modern design with smooth animations, fully responsive, and conversion-optimized.',
     tech: ['HTML', 'CSS', 'GSAP', 'Responsive'],
-    live: 'https://your-landing.netlify.app',
-    github: 'https://github.com/your-landing'
+    live: 'https://ahmedkhaledfathi2.github.io/Landing-Page/',
+    github: 'https://github.com/ahmedkhaledfathi2/Landing-Page'
   },
-  {
-    id: 'skeeto',
-    title: lang === 'ar' ? 'كافيه سكيتو' : 'Skeeto Cafe',
-    shortDesc: lang === 'ar' ? 'نظام حجز طاولات ذكي.' : 'Smart table reservation system.',
-    icon: lang === 'ar' ? 'س' : 'S',
-    status: 'progress',
-    image: 'https://via.placeholder.com/600x300/0ea5e9/ffffff?text=Skeeto+Cafe',
-    description: lang === 'ar'
-      ? 'مشروع كامل يحاكي كافيه حقيقي، مع واجهة عميل وواجهة إدارة، يدعم الحجز الفوري.'
-      : 'A full project simulating a real café, with client and admin interfaces, supporting instant booking.',
-    tech: ['HTML', 'CSS', 'JavaScript', 'LocalStorage'],
-    live: 'https://your-skeeto.netlify.app',
-    github: 'https://github.com/your-skeeto'
-  },
+  
   {
     id: 'cv',
     title: lang === 'ar' ? 'السيرة الذاتية' : 'Interactive CV',
