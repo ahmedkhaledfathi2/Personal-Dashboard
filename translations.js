@@ -5,10 +5,25 @@ const translations = {
     statProjects: "المشاريع",
     statSkills: "المهارات",
     statCommitment: "الالتزام",
+    statStreak: "أيام الالتزام",
 
     // GitHub Stats
     publicRepos: "مشروع عام",
     followers: "متابع",
+
+    // Projects Filters
+    filterAll: "الكل",
+    filterCompleted: "منتهي",
+    filterInProgress: "قيد التطوير",
+
+    // Focus / Productivity
+    focusSession: "جلسة التركيز",
+    focus25: "25 دقيقة",
+    focus45: "45 دقيقة",
+    focusStart: "بدء",
+    focusPause: "إيقاف مؤقت",
+    focusResume: "استكمال",
+    focusReset: "إعادة التعيين",
 
     // Weather
     weatherNotConfigured: "Weather API غير مضبوط",
@@ -31,7 +46,7 @@ const translations = {
 
     // === باقي العناصر (من الترجمة الكاملة) ===
     dashboardTitle: "لوحة التحكم",
-    projects: "مواقعي",
+    projects: "مشاريعي",
     skills: "مهاراتي",
     digitalStatus: "حالتي الرقمية",
     githubActivity: "نشاطي على GitHub",
@@ -77,6 +92,23 @@ const translations = {
     noteSaved: "تم حفظ الملاحظة",
     sessionEnded: "انتهت جلسة التركيز!",
     
+    // Color Picker
+    colorPicker: "اختيار اللون",
+    colorCustom: "لون مخصص",
+    colorChanged: "تم تغيير اللون",
+    
+    // Drag & Drop
+    dragToReorder: "اسحب لإعادة الترتيب",
+    orderSaved: "تم حفظ الترتيب",
+    
+    // Focus History
+    focusHistory: "تاريخ الجلسات",
+    focusToday: "اليوم",
+    focusWeek: "هذا الأسبوع",
+    focusTotal: "المجموع",
+    focusMinutes: "دقيقة",
+    noSessionsYet: "لا توجد جلسات بعد",
+    
     months: {
       "ديسمبر 2024": "ديسمبر 2024",
       "يناير 2025": "يناير 2025",
@@ -90,10 +122,25 @@ const translations = {
     statProjects: "Projects",
     statSkills: "Skills",
     statCommitment: "Commitment",
+    statStreak: "Day Streak",
 
     // GitHub Stats
     publicRepos: "public repos",
     followers: "followers",
+
+    // Projects Filters
+    filterAll: "All",
+    filterCompleted: "Completed",
+    filterInProgress: "In Progress",
+
+    // Focus / Productivity
+    focusSession: "Focus Session",
+    focus25: "25 min",
+    focus45: "45 min",
+    focusStart: "Start",
+    focusPause: "Pause",
+    focusResume: "Resume",
+    focusReset: "Reset",
 
     // Weather
     weatherNotConfigured: "Weather API not configured",
@@ -161,6 +208,23 @@ const translations = {
     goalAdded: "Goal added",
     noteSaved: "Note saved",
     sessionEnded: "Focus session ended!",
+    
+    // Color Picker
+    colorPicker: "Choose Color",
+    colorCustom: "Custom",
+    colorChanged: "Color changed",
+    
+    // Drag & Drop
+    dragToReorder: "Drag to reorder",
+    orderSaved: "Order saved",
+    
+    // Focus History
+    focusHistory: "Session History",
+    focusToday: "Today",
+    focusWeek: "This Week",
+    focusTotal: "Total",
+    focusMinutes: "min",
+    noSessionsYet: "No sessions yet",
     
     months: {
       "ديسمبر 2024": "Dec 2024",
