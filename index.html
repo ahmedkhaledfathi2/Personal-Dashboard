@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>لوحة تحكم أحمد البركه</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,77 +11,156 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="theme-light">
 
   <div class="dashboard">
 
+    <!-- Side Navigation -->
+    <nav class="side-nav" id="side-nav">
+      <button class="side-nav-btn active" data-target="#projects-section" title="المشاريع">
+        <i class="fas fa-layer-group"></i>
+      </button>
+      <button class="side-nav-btn" data-target="#skills-section" title="المهارات">
+        <i class="fas fa-chart-line"></i>
+      </button>
+      <button class="side-nav-btn" data-target="#digital-section" title="حالتي الرقمية">
+        <i class="fas fa-cloud-sun"></i>
+      </button>
+      <button class="side-nav-btn" data-target="#activity-section" title="GitHub">
+        <i class="fab fa-github"></i>
+      </button>
+      <button class="side-nav-btn" data-target="#weekly-section" title="التقدم الأسبوعي">
+        <i class="fas fa-calendar-week"></i>
+      </button>
+      <button class="side-nav-btn" data-target="#goals-section" title="الأهداف">
+        <i class="fas fa-bullseye"></i>
+      </button>
+      <button class="side-nav-btn" data-target="#focus-section" title="جلسة التركيز">
+        <i class="fas fa-clock"></i>
+      </button>
+      <button class="side-nav-btn" data-target="#notes-section" title="الملاحظات">
+        <i class="fas fa-bookmark"></i>
+      </button>
+      <button class="side-nav-btn" data-target="#timeline-section" title="الخط الزمني">
+        <i class="fas fa-road"></i>
+      </button>
+    </nav>
+
+    <!-- Mobile Nav Toggle -->
+    <button id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="القائمة">
+      <i class="fas fa-bars"></i>
+    </button>
+
     <!-- Top Bar -->
     <header class="top-bar">
       <h1>لوحة التحكم</h1>
-      
+
       <div class="top-actions">
-        
-        <button id="theme-toggle" class="btn-icon" aria-label="تبديل الوضع">
+
+        <button id="theme-toggle" class="btn-icon" aria-label="تبديل الوضع" title="تبديل الوضع">
           <i class="fas fa-moon"></i>
         </button>
-        <!-- Language Toggle -->
-<button id="lang-toggle" class="btn-icon" aria-label="تبديل اللغة">
-  <i class="fas fa-language"></i>
-</button>
 
-<!-- Notification Bell -->
-<div class="notifications">
-  <button id="notif-bell" class="btn-icon" aria-label="الإشعارات">
-    <i class="fas fa-bell"></i>
-    <span id="notif-badge" class="notif-badge" style="display:none;">0</span>
-  </button>
-</div>
-    <div class="avatar-icon">
-      <i class="fas fa-laptop-code"></i>
-    </div>
+        <!-- Color Picker -->
+        <div class="color-picker-wrapper">
+          <button id="color-picker-btn" class="btn-icon" aria-label="اختيار اللون" title="اختيار اللون">
+            <i class="fas fa-palette"></i>
+          </button>
+          <div id="color-picker-menu" class="color-picker-menu">
+            <div class="color-presets">
+              <button class="color-preset" data-color="#4f46e5" style="background: #4f46e5;" title="بنفسجي"></button>
+              <button class="color-preset" data-color="#3b82f6" style="background: #3b82f6;" title="أزرق"></button>
+              <button class="color-preset" data-color="#10b981" style="background: #10b981;" title="أخضر"></button>
+              <button class="color-preset" data-color="#f59e0b" style="background: #f59e0b;" title="برتقالي"></button>
+              <button class="color-preset" data-color="#ec4899" style="background: #ec4899;" title="وردي"></button>
+              <button class="color-preset" data-color="#ef4444" style="background: #ef4444;" title="أحمر"></button>
+              <button class="color-preset" data-color="#6366f1" style="background: #6366f1;" title="أزرق داكن"></button>
+              <button class="color-preset" data-color="#14b8a6" style="background: #14b8a6;" title="أخضر فاتح"></button>
+            </div>
+            <div class="color-custom-wrapper">
+              <label for="color-custom-input" class="color-custom-label" data-key="colorCustom"></label>
+              <input type="color" id="color-custom-input" class="color-custom-input" value="#4f46e5">
+            </div>
+          </div>
+        </div>
+
+        <!-- Language Toggle -->
+        <button id="lang-toggle" class="btn-icon" aria-label="تبديل اللغة" title="تبديل اللغة">
+          <i class="fas fa-language"></i>
+        </button>
+
+        <!-- Notification Bell -->
+        <div class="notifications">
+          <button id="notif-bell" class="btn-icon" aria-label="الإشعارات" title="الإشعارات">
+            <i class="fas fa-bell"></i>
+            <span id="notif-badge" class="notif-badge" style="display:none;">0</span>
+          </button>
+        </div>
+        <div class="avatar-icon">
+          <i class="fas fa-laptop-code"></i>
+        </div>
       </div>
 
-      
+
     </header>
 
     <!-- Stats Row -->
     <div class="stats-row">
-  <div class="stat-card">
-    <i class="fas fa-layer-group"></i>
-    <div>
-      <div class="stat-number" data-value="4">0</div>
-      <div class="stat-label" data-key="statProjects"></div>
+      <div class="stat-card">
+        <i class="fas fa-layer-group"></i>
+        <div>
+          <div class="stat-number" data-value="4">0</div>
+          <div class="stat-label" data-key="statProjects"></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <i class="fas fa-code"></i>
+        <div>
+          <div class="stat-number" data-value="10">0</div>
+          <div class="stat-label" data-key="statSkills"></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <i class="fas fa-rocket"></i>
+        <div>
+          <div class="stat-number" data-value="100">0</div>
+          <div class="stat-label" data-key="statCommitment"></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <i class="fas fa-fire"></i>
+        <div>
+          <div class="stat-number" id="streak-number" data-value="0">0</div>
+          <div class="stat-label" data-key="statStreak"></div>
+        </div>
+      </div>
     </div>
-  </div>
-  <div class="stat-card">
-    <i class="fas fa-code"></i>
-    <div>
-      <div class="stat-number" data-value="10">0</div>
-      <div class="stat-label" data-key="statSkills"></div>
-    </div>
-  </div>
-  <div class="stat-card">
-    <i class="fas fa-rocket"></i>
-    <div>
-      <div class="stat-number" data-value="100">0</div>
-      <div class="stat-label" data-key="statCommitment"></div>
-    </div>
-  </div>
-</div>
 
     <!-- Main Grid -->
-    <div class="main-grid">
+    <div class="main-grid" id="main-grid">
 
       <!-- Projects -->
-      <section class="panel">
+      <section class="panel draggable-panel" id="projects-section" draggable="true">
         <div class="panel-header">
-          <h2><i class="fas fa-rocket"></i> مشاريعي</h2>
+          <h2>
+            <span data-key="projects"></span>
+            <i class="fas fa-rocket"></i>
+          </h2>
+          <div class="projects-filters">
+            <button class="filter-btn active" data-filter="all" data-key="filterAll"></button>
+            <button class="filter-btn" data-filter="done" data-key="filterCompleted"></button>
+            <button class="filter-btn" data-filter="progress" data-key="filterInProgress"></button>
+          </div>
         </div>
         <div class="projects-grid" id="projects-grid"></div>
+        <button id="show-more-btn" class="btn-icon" title="عرض جميع المشاريع">
+          <i class="fas fa-plus"></i>
+        </button>
       </section>
 
       <!-- Charts -->
-      <section class="panel">
+      <section class="panel draggable-panel" id="skills-section" draggable="true">
         <div class="panel-header">
           <h2><i class="fas fa-chart-line"></i> مهاراتي</h2>
         </div>
@@ -90,73 +170,123 @@
       </section>
 
       <!-- GitHub & Weather -->
-      <section class="panel">
+      <section class="panel draggable-panel" id="digital-section" draggable="true">
         <div class="panel-header">
           <h2><i class="fas fa-cloud-sun"></i> حالتي الرقمية</h2>
         </div>
         <div class="digital-status">
           <div class="status-item" id="github-stats">
             <i class="fab fa-github"></i>
-            <span>جارٍ التحميل...</span>
+            <div class="skeleton-line skeleton"></div>
           </div>
           <div class="status-item" id="weather-status">
             <i class="fas fa-cloud"></i>
-            <span>جارٍ جلب الطقس...</span>
+            <div class="skeleton-line skeleton"></div>
           </div>
         </div>
       </section>
 
 
       <!-- GitHub Activity -->
-<section class="panel">
-  <div class="panel-header">
-    <h2><i class="fab fa-github"></i> نشاطي على جيتهاب</h2>
-  </div>
-  <div class="github-activity" id="github-activity">
-    <p>جارٍ التحميل...</p>
-  </div>
-</section>
+      <section class="panel draggable-panel" id="activity-section" draggable="true">
+        <div class="panel-header">
+          <h2><i class="fab fa-github"></i> نشاطي على جيتهاب</h2>
+        </div>
+        <div class="github-activity" id="github-activity">
+          <div class="github-activity-skeleton">
+            <div class="skeleton-line skeleton"></div>
+            <div class="skeleton-line skeleton"></div>
+            <div class="skeleton-line skeleton"></div>
+          </div>
+        </div>
+      </section>
 
-<!-- Weekly Progress -->
-<section class="panel">
-  <div class="panel-header">
-    <h2><i class="fas fa-calendar-week"></i> تقدمي هذا الأسبوع</h2>
-  </div>
-  <div class="progress-weekly" id="progress-weekly">
-    <!-- Will be filled by JS -->
-  </div>
-</section>
+      <!-- Weekly Progress -->
+      <section class="panel draggable-panel" id="weekly-section" draggable="true">
+        <div class="panel-header">
+          <h2><i class="fas fa-calendar-week"></i> تقدمي هذا الأسبوع</h2>
+        </div>
+        <div class="progress-weekly" id="progress-weekly">
+          <!-- Will be filled by JS -->
+        </div>
+      </section>
 
-<!-- Goals -->
-<section class="panel">
-  <div class="panel-header">
-    <h2><i class="fas fa-bullseye"></i> أهدافي</h2>
-  </div>
-  <div class="goals-list" id="goals-list">
-    <!-- Goals loaded from localStorage -->
-  </div>
-  <button id="add-goal" class="btn-add-goal">+ إضافة هدف</button>
-</section>
+      <!-- Goals -->
+      <section class="panel draggable-panel" id="goals-section" draggable="true">
+        <div class="panel-header">
+          <h2><i class="fas fa-bullseye"></i> أهدافي</h2>
+        </div>
+        <div class="goals-list" id="goals-list">
+          <!-- Goals loaded from localStorage -->
+        </div>
+        <button id="add-goal" class="btn-add-goal">+ إضافة هدف</button>
+      </section>
 
-<!-- Notion-like Notes -->
-<section class="panel">
-  <div class="panel-header">
-    <h2><i class="fas fa-bookmark"></i> ملاحظاتي</h2>
-  </div>
-  <div class="notion-notes">
-    <div contenteditable="true" id="notion-editor" class="notion-editor" placeholder="ابدأ الكتابة هنا..."></div>
-  </div>
-</section>
+      <!-- Focus Session -->
+      <section class="panel draggable-panel" id="focus-section" draggable="true">
+        <div class="panel-header">
+          <h2><i class="fas fa-clock"></i> <span data-key="focusSession"></span></h2>
+        </div>
+        <div class="focus-body">
+          <div class="focus-presets">
+            <button id="focus-25" class="focus-preset-btn" type="button"></button>
+            <button id="focus-45" class="focus-preset-btn" type="button"></button>
+          </div>
+          <div class="focus-time-display" id="focus-time">25:00</div>
+          <div class="focus-progress-bar">
+            <div class="focus-progress-fill" id="focus-progress"></div>
+          </div>
+          <div class="focus-controls">
+            <button id="focus-toggle" class="focus-main-btn" type="button"></button>
+            <button id="focus-reset" class="focus-reset-btn" type="button"></button>
+          </div>
 
-<!-- Project Timeline -->
-<section class="panel">
-  <div class="panel-header">
-    <h2><i class="fas fa-road"></i> خط سير المشاريع</h2>
-  </div>
-  <div class="timeline" id="project-timeline">
-    <!-- Will be filled by JS -->
-  </div>
-</section>
+          <!-- Focus History -->
+          <div class="focus-history">
+            <h3 data-key="focusHistory"></h3>
+            <div class="focus-stats">
+              <div class="focus-stat">
+                <span class="focus-stat-label" data-key="focusToday"></span>
+                <span class="focus-stat-value" id="focus-today">0</span>
+                <span class="focus-stat-unit" data-key="focusMinutes"></span>
+              </div>
+              <div class="focus-stat">
+                <span class="focus-stat-label" data-key="focusWeek"></span>
+                <span class="focus-stat-value" id="focus-week">0</span>
+                <span class="focus-stat-unit" data-key="focusMinutes"></span>
+              </div>
+              <div class="focus-stat">
+                <span class="focus-stat-label" data-key="focusTotal"></span>
+                <span class="focus-stat-value" id="focus-total">0</span>
+                <span class="focus-stat-unit" data-key="focusMinutes"></span>
+              </div>
+            </div>
+            <div class="focus-sessions-list" id="focus-sessions-list">
+              <!-- Will be filled by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notion-like Notes -->
+      <section class="panel draggable-panel" id="notes-section" draggable="true">
+        <div class="panel-header">
+          <h2><i class="fas fa-bookmark"></i> ملاحظاتي</h2>
+        </div>
+        <div class="notion-notes">
+          <div contenteditable="true" id="notion-editor" class="notion-editor" placeholder="ابدأ الكتابة هنا..."></div>
+        </div>
+      </section>
+
+      <!-- Project Timeline -->
+      <section class="panel draggable-panel" id="timeline-section" draggable="true">
+        <div class="panel-header">
+          <h2><i class="fas fa-road"></i> خط سير المشاريع</h2>
+        </div>
+        <div class="timeline" id="project-timeline">
+          <!-- Will be filled by JS -->
+        </div>
+      </section>
 
     </div>
 
@@ -170,13 +300,16 @@
     </div>
   </div>
 
-   <!-- Footer -->
+  <!-- Footer -->
   <footer class="main-footer">
     <div class="social-links">
-      <a href="https://instagram.com/your_instagram" target="_blank" aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
-      <a href="https://linkedin.com/in/your_linkedin" target="_blank" aria-label="لينكد إن"><i class="fab fa-linkedin-in"></i></a>
-      <a href="https://github.com/your_github" target="_blank" aria-label="جيت هاب"><i class="fab fa-github"></i></a>
-      <a href="mailto:your_email@gmail.com" aria-label="البريد"><i class="fas fa-envelope"></i></a>
+      <a href="https://www.instagram.com/ahmed_k_elbaraka?igsh=MTdjd3NpZGo1NDBmMw==" target="_blank"
+        aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
+      <a href="https://linkedin.com/in/ahmed-elbaraka-0b22b4398/" target="_blank" aria-label="لينكد إن"><i
+          class="fab fa-linkedin-in"></i></a>
+      <a href="https://github.com/ahmedkhaledfathi2" target="_blank" aria-label="جيت هاب"><i
+          class="fab fa-github"></i></a>
+      <a href="mailto:ahmedkhaledb7@gmail.com" aria-label="البريد"><i class="fas fa-envelope"></i></a>
     </div>
     <p>© 2025 أحمد خالد البركه</p>
   </footer>
@@ -190,4 +323,5 @@
   <script src="projects.js"></script>
   <script src="script.js"></script>
 </body>
+
 </html>
