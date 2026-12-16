@@ -4,8 +4,8 @@ const translations = {
     // Stats Labels
     statProjects: "المشاريع",
     statSkills: "المهارات",
-    statCommitment: "الالتزام",
-    statStreak: "أيام الالتزام",
+    statLive: "مشاريع منشورة",
+    statStreak: "التزام متواصل",
 
     // GitHub Stats
     publicRepos: "مشروع عام",
@@ -25,8 +25,12 @@ const translations = {
     focusResume: "استكمال",
     focusReset: "إعادة التعيين",
 
-    // Weather
-    weatherNotConfigured: "Weather API غير مضبوط",
+    // Clock
+    localTime: "الوقت المحلي",
+
+    // Weekly Progress
+    weeklyEmpty: "لسه مفيش جلسات تركيز مسجلة. ابدأ جلسة من قسم «جلسة التركيز» والمخطط هيتحرك لوحده.",
+    weeklySessions: "جلسة تركيز مسجلة هذا الأسبوع",
 
     // Chart
     skillLevel: "مستوى المهارات",
@@ -121,7 +125,7 @@ const translations = {
     // Stats Labels
     statProjects: "Projects",
     statSkills: "Skills",
-    statCommitment: "Commitment",
+    statLive: "Live Projects",
     statStreak: "Day Streak",
 
     // GitHub Stats
@@ -142,8 +146,12 @@ const translations = {
     focusResume: "Resume",
     focusReset: "Reset",
 
-    // Weather
-    weatherNotConfigured: "Weather API not configured",
+    // Clock
+    localTime: "Local time",
+
+    // Weekly Progress
+    weeklyEmpty: "No focus sessions recorded yet. Start one in the Focus Session panel and this chart fills itself.",
+    weeklySessions: "focus sessions recorded this week",
 
     // Chart
     skillLevel: "Skill Level",

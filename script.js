@@ -13,7 +13,7 @@ document.getElementById('lang-toggle').addEventListener('click', () => {
   renderWeeklyProgress();
   fetchGitHubStats();
   fetchGitHubActivity();
-  fetchWeather();
+  renderClockStatus();
   loadGoals();
   initChart();
 });
@@ -113,7 +113,6 @@ function showToast(message, type = 'info') {
 
 // === Language Toggle ===
 function updateTextContent() {
-  console.log("Changing to:", currentLang);
   const t = translations[currentLang];
   document.title = t.dashboardTitle;
   document.querySelector('.top-bar h1').textContent = t.dashboardTitle;
@@ -189,6 +188,7 @@ function loadProjects() {
 
   container.innerHTML = displayed.map(p => `
     <div class="project-card" data-id="${p.id}">
+      <img class="project-thumb" src="${p.image}" alt="${p.title}" loading="lazy" width="800" height="500">
       <div class="project-icon">${p.icon}</div>
       <h3>${p.title}</h3>
       <p>${p.shortDesc}</p>
@@ -237,8 +237,8 @@ function openProjectModal(project) {
       ${project.tech.map(tag => `<span class="tech-tag">${tag}</span>`).join('')}
     </div>
     <div class="modal-links">
-      <a href="${project.live}" target="_blank" class="modal-link link-live">${t.viewLive}</a>
-      <a href="${project.github}" target="_blank" class="modal-link link-github">${t.viewCode}</a>
+      ${project.live ? `<a href="${project.live}" target="_blank" rel="noopener" class="modal-link link-live">${t.viewLive}</a>` : ''}
+      ${project.github ? `<a href="${project.github}" target="_blank" rel="noopener" class="modal-link link-github">${t.viewCode}</a>` : ''}
     </div>
   `;
   document.getElementById('project-modal').style.display = 'block';
@@ -273,6 +273,8 @@ document.addEventListener('keydown', (e) => {
 // === Chart ===
 let skillsChartInstance = null;
 
+const skillLabels = ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Git', 'Figma'];
+
 function initChart() {
   const ctx = document.getElementById('skillsChart').getContext('2d');
 
@@ -284,7 +286,7 @@ function initChart() {
   skillsChartInstance = new Chart(ctx, {
     type: 'radar',
     data: {
-      labels: ['HTML', 'CSS', 'JavaScript', 'Git', 'Figma', 'React'],
+      labels: skillLabels,
       datasets: [{
         label: translations[currentLang].skillLevel,
         data: [95, 90, 85, 80, 90, 60],
@@ -299,16 +301,19 @@ function initChart() {
     options: {
       responsive: true,
       maintainAspectRatio: false,
+      animation: false,
       scales: {
         r: {
-          angleLines: { color: 'var(--border)' },
-          grid: { color: 'var(--border)' },
-          pointLabels: { color: 'var(--text-secondary)', font: { size: 12 } },
+          min: 0,
+          max: 100,
+          angleLines: { color: 'rgba(148, 163, 184, 0.45)' },
+          grid: { color: 'rgba(148, 163, 184, 0.45)' },
+          pointLabels: { color: '#64748b', font: { size: 12 } },
           ticks: { display: false }
         }
       },
       plugins: {
-        legend: { labels: { color: 'var(--text-secondary)' } }
+        legend: { labels: { color: '#64748b', boxWidth: 18, boxHeight: 12 } }
       }
     }
   });
@@ -385,42 +390,90 @@ async function fetchGitHubActivity() {
   }
 }
 
-// === Weather ===
-async function fetchWeather() {
-  try {
-    const city = 'Ismailia';
-    const apiKey = 'YOUR_OPENWEATHER_API_KEY';
-    const t = translations[currentLang];
-    if (apiKey === 'YOUR_OPENWEATHER_API_KEY') {
-      document.getElementById('weather-status').innerHTML = `<i class="fas fa-cloud"></i><span>${t.weatherNotConfigured}</span>`;
-      return;
-    }
-    const lang = currentLang === 'ar' ? 'ar' : 'en';
-    const res = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&lang=${lang}&units=metric`);
-    const data = await res.json();
-    const temp = Math.round(data.main.temp);
-    const desc = data.weather[0].description;
-    document.getElementById('weather-status').innerHTML = `<i class="fas fa-cloud"></i><span>${temp}°${currentLang === 'ar' ? 'م' : 'C'} — ${desc}</span>`;
-  } catch (err) {
-    document.getElementById('weather-status').innerHTML = `<i class="fas fa-cloud"></i><span>${translations[currentLang].loadFailed}</span>`;
-  }
+// === Local Clock ===
+let clockTimer = null;
+
+function renderClockStatus() {
+  const el = document.getElementById('clock-status');
+  if (!el) return;
+
+  const tick = () => {
+    const now = new Date();
+    // أرقام لاتينية عشان تتطابق مع باقي الأرقام في اللوحة
+    const loc = currentLang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB';
+    const time = new Intl.DateTimeFormat(loc, { hour: '2-digit', minute: '2-digit' }).format(now);
+    const date = new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long' }).format(now);
+    el.innerHTML = `<i class="fas fa-clock"></i><span>${time} — ${date}</span>`;
+  };
+
+  tick();
+  if (clockTimer) clearInterval(clockTimer);
+  clockTimer = setInterval(tick, 15000);
 }
 
-// === Weekly Progress ===
+// === Weekly Progress (from real focus sessions) ===
 function renderWeeklyProgress() {
-  const days = translations[currentLang].days;
-  const progresses = [80, 90, 70, 100, 60, 40, 0];
-  const html = days.map((day, i) => `
+  const t = translations[currentLang];
+  const days = t.days; // السبت ... الجمعة
+  const container = document.getElementById('progress-weekly');
+  if (!container) return;
+
+  const sessions = JSON.parse(localStorage.getItem('dashboard-focus-sessions') || '[]');
+
+  // بداية الأسبوع = السبت
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const daysSinceSaturday = (today.getDay() + 1) % 7;
+  const weekStart = new Date(today);
+  weekStart.setDate(today.getDate() - daysSinceSaturday);
+
+  const minutesByDay = days.map(() => 0);
+  let weekSessions = 0;
+
+  sessions.forEach(s => {
+    const d = new Date(s.date);
+    if (isNaN(d)) return;
+    d.setHours(0, 0, 0, 0);
+    const idx = Math.round((d - weekStart) / 86400000);
+    if (idx >= 0 && idx < 7) {
+      minutesByDay[idx] += Number(s.duration) || 0;
+      weekSessions += 1;
+    }
+  });
+
+  // 60 دقيقة تركيز في اليوم = 100%
+  const dailyTarget = 60;
+
+  const bars = days.map((day, i) => {
+    const pct = Math.min(100, Math.round((minutesByDay[i] / dailyTarget) * 100));
+    return `
     <div class="week-day">
       <span>${day}</span>
-      <div style="width:120px;">
+      <div class="week-bar">
         <div class="progress-bar">
-          <div class="progress-fill" style="width:${progresses[i]}%"></div>
+          <div class="progress-fill" style="width:${pct}%"></div>
         </div>
       </div>
-    </div>
-  `).join('');
-  document.getElementById('progress-weekly').innerHTML = html;
+    </div>`;
+  }).join('');
+
+  const summary = weekSessions > 0
+    ? `<p class="weekly-summary">${weekSessions} ${t.weeklySessions}</p>`
+    : `<p class="weekly-summary weekly-empty">${t.weeklyEmpty}</p>`;
+
+  container.innerHTML = bars + summary;
+}
+
+// === Stat Counts (من البيانات الحقيقية) ===
+function syncStatCounts() {
+  const list = projects(currentLang);
+  const set = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.dataset.value = value;
+  };
+  set('stat-projects', list.length);
+  set('stat-live', list.filter(p => p.live).length);
+  set('stat-skills', skillLabels.length);
 }
 
 // === Streak Counter ===
@@ -607,7 +660,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initChart();
   fetchGitHubStats();
   fetchGitHubActivity();
-  fetchWeather();
+  renderClockStatus();
+  syncStatCounts();
   renderWeeklyProgress();
   loadGoals();
   renderProjectTimeline();
@@ -853,7 +907,7 @@ function getLightColor(hex) {
   return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.1)`;
 }
 
-function applyColor(color) {
+function applyColor(color, silent = false) {
   const root = document.documentElement;
   const lightColor = colorPresets[color]?.light || getLightColor(color);
 
@@ -870,7 +924,7 @@ function applyColor(color) {
     skillsChartInstance.update();
   }
 
-  showToast(translations[currentLang].colorChanged, 'success');
+  if (!silent) showToast(translations[currentLang].colorChanged, 'success');
 }
 
 function initColorPicker() {
@@ -879,8 +933,8 @@ function initColorPicker() {
   const customInput = document.getElementById('color-custom-input');
   const savedColor = localStorage.getItem('dashboard-color') || '#4f46e5';
 
-  // تطبيق اللون المحفوظ
-  applyColor(savedColor);
+  // تطبيق اللون المحفوظ بدون إشعار
+  applyColor(savedColor, true);
 
   // تحديث Custom Input
   customInput.value = savedColor;
@@ -1071,52 +1125,11 @@ function updateFocusHistory() {
 }
 
 
-// === Mobile Navigation ===
-function initMobileNav() {
-  const mobileToggle = document.getElementById('mobile-nav-toggle');
-  const sideNav = document.getElementById('side-nav');
-
-  if (mobileToggle && sideNav) {
-    mobileToggle.addEventListener('click', (e) => {
-      e.stopPropagation(); // منع انتشار الحدث
-      sideNav.classList.toggle('show');
-      mobileToggle.classList.toggle('active');
-    });
-
-    // إغلاق القائمة عند الضغط على زر
-    sideNav.querySelectorAll('.side-nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (window.innerWidth <= 768) {
-          sideNav.classList.remove('show');
-          mobileToggle.classList.remove('active');
-        }
-      });
-    });
-
-    // إغلاق القائمة عند الضغط خارجها
-    document.addEventListener('click', (e) => {
-      if (window.innerWidth <= 768) {
-        // تأكد من إن الضغطة مش على الزر أو القائمة
-        const isClickOnToggle = mobileToggle.contains(e.target) || e.target === mobileToggle;
-        const isClickOnNav = sideNav.contains(e.target);
-
-        if (!isClickOnToggle && !isClickOnNav && sideNav.classList.contains('show')) {
-          sideNav.classList.remove('show');
-          mobileToggle.classList.remove('active');
-        }
-      }
-    });
-  } else {
-    console.warn('Mobile nav elements not found:', { mobileToggle, sideNav });
-  }
-}
-
 // === Initialize All New Features ===
 document.addEventListener('DOMContentLoaded', () => {
   initColorPicker();
   initDragAndDrop();
   updateFocusHistory();
-  initMobileNav();
 
   // تحديث Focus History عند تغيير اللغة
   const originalUpdateTextContent = updateTextContent;
