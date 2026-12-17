@@ -499,15 +499,28 @@ body {
   align-items: start;
 }
 
+/* أعمدة حرة بدل صفوف الشبكة: كل بانل بياخد طوله الطبيعي،
+   فمفيش عمود فاضي جنب البانل الطويل */
 @media (min-width: 992px) {
   .main-grid {
-    grid-template-columns: 1fr 1fr;
+    display: block;
+    column-count: 2;
+    column-gap: 24px;
+  }
+
+  .main-grid > .panel {
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    page-break-inside: avoid;
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 24px;
   }
 }
 
 @media (min-width: 1200px) {
   .main-grid {
-    grid-template-columns: 1fr 1fr 1fr;
+    column-count: 3;
   }
 }
 

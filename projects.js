@@ -68,7 +68,7 @@ const projects = (lang = 'ar') => [
       ? 'صفحة هبوط لمنتج رقمي: هيرو، مميزات، آراء، أسعار، وفورم تسجيل. عربية بالكامل ومتجاوبة، ومعاها وضع ليلي.'
       : 'A landing page for a digital product: hero, features, testimonials, pricing, and a signup form. Fully Arabic, responsive, with dark mode.',
     tech: ['HTML', 'CSS', 'JavaScript'],
-    live: null,
+    live: 'https://ahmedkhaledfathi2.github.io/Landing-Page/',
     github: 'https://github.com/ahmedkhaledfathi2/Landing-Page'
   },
   {
@@ -82,7 +82,7 @@ const projects = (lang = 'ar') => [
       ? 'لوحة تحكم شخصية: المشاريع، المهارات، جلسات تركيز بمؤقت، أهداف، ملاحظات، وخط زمني. كل حاجة بتتحفظ في المتصفح، وفيه وضع ليلي وتبديل لغة.'
       : 'A personal dashboard: projects, skills, a focus timer with session history, goals, notes, and a timeline. Everything is saved in the browser, with dark mode and language switching.',
     tech: ['HTML', 'CSS', 'JavaScript', 'Chart.js'],
-    live: null,
+    live: 'https://ahmedkhaledfathi2.github.io/Personal-Dashboard/',
     github: 'https://github.com/ahmedkhaledfathi2/Personal-Dashboard'
   },
   {
@@ -96,7 +96,7 @@ const projects = (lang = 'ar') => [
       ? 'بروفايل شخصي بالعربي والإنجليزي مع تبديل لغة، قسم نبذة، مهارات، مشاريع حقيقية بصور من الموقع نفسه، وخط زمني. تصميم غامق بلون واحد مميز.'
       : 'A personal portfolio in Arabic and English with language switching, an about section, skills, real projects with screenshots taken from the sites themselves, and a timeline. Dark design with a single accent colour.',
     tech: ['HTML', 'CSS', 'JavaScript'],
-    live: null,
+    live: 'https://ahmedkhaledfathi2.github.io/My-Portfolio/',
     github: 'https://github.com/ahmedkhaledfathi2/My-Portfolio'
   }
 ];
